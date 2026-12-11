@@ -1,0 +1,22 @@
+[package]
+name = "radis-evidence-store"
+version = "0.1.0"
+description = "A durable, fsynced SQLite Recorder for radis-evidence attempts"
+publish = false
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version = "1.89"
+authors.workspace = true
+
+[dependencies]
+radis-evidence-core.workspace = true
+
+# `bundled` so this crate needs no system SQLite: the entire claim of a
+# Recorder is that a commit survives, and that claim should not depend on
+# which libsqlite3 the host happens to ship.
+rusqlite = { version = "0.41", default-features = false, features = ["bundled", "cache"] }
+serde_json = "1"
+
+[lints]
+workspace = true

@@ -1,0 +1,20 @@
+[package]
+name = "radis-evidence-adapter-radis-vendor"
+version = "0.1.0"
+description = "radis-evidence translation for radis-vendor's PurgeOutcome / ConfirmedPurgeOutcome — evidence about a vendor CDN purge, without a vendor HTTP client of its own"
+publish = false
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+
+[dependencies]
+radis-evidence-core.workspace = true
+
+# Only provider outcome types are imported: no HTTP client or vendor SDK.
+# Provider control-plane concerns do not flow into radis-evidence-core.
+radis-vendor-core = "0.1.0"
+
+[lints]
+workspace = true

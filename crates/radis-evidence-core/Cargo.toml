@@ -1,0 +1,33 @@
+[package]
+name = "radis-evidence-core"
+version = "0.1.0"
+description = "Provider-neutral domain model for radis-evidence: Intent, Target, Attempt, Evidence, Assurance"
+publish = false
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+
+[dependencies]
+# RFC 3339 rendering for the three-instant timestamps every Evidence and
+# Intent carries. Chosen for the same reason the RADIS-receipt prototype
+# chose it: a well-specified, actively maintained implementation, not a
+# hand-rolled one in a crate whose whole value is that its records can be
+# trusted.
+jiff = "0.2"
+# Randomness for time-sortable identifiers (IntentId, AttemptId). A
+# predictable identifier is not a failure this crate should paper over —
+# see `id.rs`.
+getrandom = "0.3"
+# URI syntax without URL navigation normalization: origin scope must not
+# change through dot-segment removal or noncanonical IPv4 interpretation.
+http = "1.1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[dev-dependencies]
+serde_json = "1"
+
+[lints]
+workspace = true

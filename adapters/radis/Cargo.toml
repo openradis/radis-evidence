@@ -1,0 +1,28 @@
+[package]
+name = "radis-evidence-adapter-radis"
+version = "0.1.0"
+description = "radis-evidence adapter for a RADIS-conformant consumer's out-of-band invalidation endpoint"
+publish = false
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+
+[dependencies]
+radis-evidence-core.workspace = true
+
+# A small, synchronous HTTP client. This adapter makes exactly one blocking
+# call per attempt (see radis-evidence-core::Adapter's "no hidden retries"
+# docs), so there is no reason to pull in an async runtime a caller may not
+# otherwise want.
+ureq = "2"
+
+[dev-dependencies]
+# A small, synchronous HTTP *server*, used only in tests to stand up a real
+# TCP listener that this adapter's real client talks to. Chosen for the
+# same reason `ureq` was: no async runtime, minimal surface.
+tiny_http = "0.12"
+
+[lints]
+workspace = true

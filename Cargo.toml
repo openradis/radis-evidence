@@ -1,0 +1,25 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/radis-evidence-core",
+    "crates/radis-evidence-store",
+    "crates/radis-evidence-cli",
+    "adapters/radis",
+    "adapters/radis-vendor",
+]
+
+[workspace.package]
+edition = "2024"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/openradis/radis-evidence"
+rust-version = "1.85"
+authors = ["Theo"]
+
+[workspace.dependencies]
+radis-evidence-core = { path = "crates/radis-evidence-core", version = "0.1.0" }
+radis-evidence-store = { path = "crates/radis-evidence-store", version = "0.1.0" }
+radis-evidence-adapter-radis = { path = "adapters/radis", version = "0.1.0" }
+
+[workspace.lints.rust]
+missing_docs = "deny"
+unsafe_code = "forbid"
