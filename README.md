@@ -42,15 +42,19 @@ normalization. Submit internationalized hosts in their ASCII URI form.
 
 ## Building experimental sources
 
-In the monorepo, build from the workspace root with
-`cargo build --locked -p radis-evidence-cli`. This does not verify a registry
-install. The standalone workspace's vendor adapter has a path dependency on
-`radis-vendor-core`; place `radis-vendor` beside `radis-evidence` as required
-by `adapters/radis-vendor/Cargo.toml`, or deliberately substitute that path.
-Record both source SHAs. The vendor workspace has its own SDK path prerequisites;
-see its README. Do not substitute an assumed crates.io version for an unpublished
-dependency. These experimental sources have no stable crate installation claim.
+Check out [radis-vendor](https://github.com/openradis/radis-vendor)
+beside `radis-evidence`. Cargo resolves the whole workspace, including the
+vendor adapter, even when building just the CLI. The lockfile uses
+[radis-core 0.1.0](https://crates.io/crates/radis-core/0.1.0) from crates.io.
+Only the experimental `radis-vendor-core` needs a local override.
 
+Run from the root of `radis-evidence` and record both Git revisions with
+any results. The override applies only to the command that supplies it.
+
+```sh
+cargo build --locked -p radis-evidence-cli \
+  --config 'patch.crates-io.radis-vendor-core.path="../radis-vendor/crates/radis-vendor-core"'
+```
 
 ## What this is, and what it is not, inside OpenRADIS
 
@@ -218,7 +222,8 @@ dashboard, no server, four subcommands, JSON on stdout. Record an attempt
 against a **real RADIS-conformant consumer** — the reference edge:
 
 ```console
-$ cargo install --path crates/radis-evidence-cli
+$ cargo install --locked --path crates/radis-evidence-cli \
+    --config 'patch.crates-io.radis-vendor-core.path="../radis-vendor/crates/radis-vendor-core"'
 
 $ radis-edge \
     --listen 127.0.0.1:8099 \
@@ -332,16 +337,16 @@ entries produced it.
 
 ## Building
 
-```console
-$ cargo fmt --all --check
-$ cargo clippy --workspace --all-targets --all-features -- -D warnings
-$ cargo test --workspace --all-features
+Use the [same sibling checkout](#building-experimental-sources) for workspace checks.
+
+```sh
+vendor='patch.crates-io.radis-vendor-core.path="../radis-vendor/crates/radis-vendor-core"'
+cargo fmt --all --check
+cargo clippy --locked --workspace --all-targets --all-features --config "$vendor" -- -D warnings
+cargo test --locked --workspace --all-features --config "$vendor"
 ```
 
-The vendor adapter uses the versioned `radis-vendor-core` crate. Before its
-publication, local verification requires an explicit Cargo patch override
-pointing to that crate's source checkout. See [`CONTRIBUTING.md`](CONTRIBUTING.md)
-for checks scoped to this repository when developing with a local patch.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for checks scoped to this repository.
 
 ## License
 
